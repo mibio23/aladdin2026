@@ -154,6 +154,12 @@ const AnnouncementCard: React.FC<AnnouncementCardProps> = ({
   const conditionBadge = getConditionBadge(announcement.condition);
   const isFav = isFavorite(announcement.id);
 
+  // Vue typée des attributs bruts pour les champs téléphonie/informatique utilisés ci-dessous
+  // (cast type-level uniquement : `attributes` est un Record<string, unknown> côté type source)
+  const telephonyAttrs = announcement.attributes as
+    | { storage?: string; ram?: string; battery_health?: string }
+    | undefined;
+
   const hasStorage = announcement.storage || announcement.attributes?.storage;
   const isTelephonie = announcement.category_id === 'telephonie' || announcement.categorySlug === 'telephonie' || announcement.categories?.slug === 'telephonie';
   const isComputer = announcement.category_id === 'informatique-electronique' || announcement.categorySlug === 'informatique-electronique' || announcement.categories?.slug === 'informatique-electronique';
@@ -552,7 +558,7 @@ const AnnouncementCard: React.FC<AnnouncementCardProps> = ({
               <div className="flex items-center gap-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-800 shadow-sm">
                 <HardDrive className="w-3 h-3" />
                 {localizeLabel(
-                  compStorageResolved ?? announcement.storage ?? announcement.attributes?.storage,
+                  compStorageResolved ?? announcement.storage ?? telephonyAttrs?.storage,
                   language,
                   'storage'
                 )}
@@ -562,7 +568,7 @@ const AnnouncementCard: React.FC<AnnouncementCardProps> = ({
               <div className="flex items-center gap-1 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-purple-100 dark:border-purple-800 shadow-sm">
                 <Smartphone className="w-3 h-3" />
                 {localizeLabel(
-                  compRamResolved ?? announcement.ram ?? announcement.attributes?.ram,
+                  compRamResolved ?? announcement.ram ?? telephonyAttrs?.ram,
                   language,
                   'ram'
                 )}
@@ -571,7 +577,7 @@ const AnnouncementCard: React.FC<AnnouncementCardProps> = ({
             {(announcement.battery_health || announcement.attributes?.battery_health) && (
               <div className="flex items-center gap-1 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-green-100 dark:border-green-800 shadow-sm">
                 <Zap className="w-3 h-3" />
-                {announcement.battery_health || announcement.attributes?.battery_health}
+                {announcement.battery_health || telephonyAttrs?.battery_health}
               </div>
             )}
           </div>

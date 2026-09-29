@@ -95,7 +95,7 @@ const ModernMegaMenuCategories: React.FC = () => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setHoveredCategory(null);
-        setHoveredSubcategory(null);
+        // hoveredSubcategory state removed — nothing else to reset
       }
     };
 

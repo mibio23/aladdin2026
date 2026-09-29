@@ -41,7 +41,8 @@ export const useCategoryPrefetch = () => {
           .order('level', { ascending: true })
           .limit(10);
         
-        const data = result.data as Array<Record<string, unknown>> | null;
+        // La vue `categories_with_translations` expose `icon` côté DB mais pas dans les types générés
+        const data = result.data as unknown as Array<Record<string, unknown>> | null;
         const error = result.error;
 
         if (error) {
@@ -114,10 +115,10 @@ export const useCategoryPrefetch = () => {
               .from('categories_with_translations')
               .select('id, slug, name, icon, translations')
               .eq('is_active', true)
-              .order('level', { ascending: true })
-              .limit(10);
+                .order('level', { ascending: true })
+                .limit(10);
             
-            const data = result.data as Array<Record<string, unknown>> | null;
+              const data = result.data as unknown as Array<Record<string, unknown>> | null;
             const error = result.error;
 
             if (error) {

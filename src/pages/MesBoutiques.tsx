@@ -89,7 +89,7 @@ function MesBoutiques() {
 
   const getShopStatusLabel = useCallback((status?: string | null) => {
     const normalized = (status || '').trim();
-    const statusMap: Record<string, string | Record<string, string>> = {
+    const statusMap: Record<string, string> = {
       active: tr('myShops.active', { fr: 'Active', en: 'Active', es: 'Activa', it: 'Attiva', de: 'Aktiv', ar: 'نشطة' }),
       inactive: tr('common.inactive', { fr: 'Inactive', en: 'Inactive', es: 'Inactiva', it: 'Inattiva', de: 'Inaktiv', ar: 'غير نشطة' }),
       onlineShop: tr('viewShop.onlineShop', { fr: 'Boutique en ligne', en: 'Online shop', es: 'Tienda en línea', it: 'Negozio online', de: 'Online-Shop', ar: 'متجر إلكتروني' }),

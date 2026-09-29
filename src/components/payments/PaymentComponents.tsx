@@ -94,11 +94,12 @@ interface PaymentSectionProps {
   className?: string;
 }
 
-const PaymentSection: React.FC<PaymentSectionProps> = ({ 
-  announcementId, 
-  className = "" 
+const PaymentSection: React.FC<PaymentSectionProps> = ({
+  announcementId,
+  className = ""
 }) => {
   const { toast } = useToast();
+  const { t } = useSafeI18nWithRouter();
 
   const handleAlgerianPayment = async (paymentType: 'featured' | 'urgent', cardType: 'eddahabia' | 'cib') => {
     try {

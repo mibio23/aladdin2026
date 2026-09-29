@@ -1262,9 +1262,8 @@ const englishTranslations = {
   'createShop.uploadError': 'Upload error',
   'createShop.confirmDeleteDraft': 'Are you sure you want to delete this draft and cancel?',
 
-  'common.notSpecified': 'Not specified',
+  // (notSpecified / contact supprimés ici : doublons exacts de la section Common)
   'common.notSpecifiedFemale': 'Not specified',
-  'common.contact': 'Contact',
   'common.contactOnRequest': 'Contact on request',
   'common.noPhoneAvailable': 'No phone number available',
   'common.cancel': 'Cancel',

@@ -4,7 +4,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/useAuth';
 import { Notification } from '@/types/notification';
 import { logger } from '@/utils/silentLogger';
-import type { RealtimeNotificationPayload } from '@/integrations/supabase/types.extended';
+import type { RealtimeNotificationPayload, NotificationRow } from '@/integrations/supabase/types.extended';
+import type { TablesUpdate } from '@/integrations/supabase/types';
 
 export const useNotifications = () => {
   const { user } = useAuth();
@@ -28,7 +29,8 @@ export const useNotifications = () => {
 
       if (error) throw error;
 
-      const mapped: Notification[] = (data || []).map((n) => ({
+      // Les types générés ne connaissent pas la colonne `read` (schéma étendu, voir types.extended.ts)
+      const mapped: Notification[] = ((data || []) as unknown as NotificationRow[]).map((n) => ({
         id: n.id,
         type: (n.type || 'info') as Notification['type'],
         title: n.title,
@@ -85,7 +87,7 @@ export const useNotifications = () => {
       setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
       const { error } = await supabase
         .from('notifications')
-        .update({ read: true })
+        .update({ read: true } as unknown as TablesUpdate<'notifications'>)
         .eq('id', id)
         .eq('user_id', user.id);
 
@@ -103,7 +105,7 @@ export const useNotifications = () => {
 
     const { error } = await supabase
       .from('notifications')
-      .update({ read: true })
+      .update({ read: true } as unknown as TablesUpdate<'notifications'>)
       .eq('user_id', user.id);
 
     if (error) {

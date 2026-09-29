@@ -9,6 +9,36 @@ import { useSafeI18nWithRouter } from '@/lib/i18n/i18nContextWithRouter';
 
 import { mockVehicleAnnouncements } from '@/data/mock/vehicleAnnouncements';
 
+// MockVehicleAnnouncement étend Omit<Announcement, 'id'> ; comme Announcement porte une
+// signature d'index `[key: string]: unknown`, le Omit<> fait retomber tous les champs
+// nommés en `unknown`. Cette vue locale décrit les champs réellement consommés ci-dessous
+// (frontière de données brutes : mock).
+interface MockVehicleItemView {
+  id: string;
+  title: string;
+  description?: string | null;
+  price: number;
+  category_id: string;
+  condition?: string | null;
+  images?: string[] | null;
+  location: string;
+  wilaya?: string | null;
+  contact_phone?: string | null;
+  contact_email?: string | null;
+  user_id?: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+  is_active?: boolean | null;
+  is_featured?: boolean | null;
+  is_urgent?: boolean | null;
+  views_count?: number | null;
+  currency?: string | null;
+  expires_at?: string | null;
+  delivery_options?: string[] | null;
+  categories?: { name: string; slug: string } | null;
+  profiles?: { full_name: string; id: string; avatar_url?: string };
+}
+
 const AnnouncementPreviewCards = React.memo(() => {
   const { announcements: realAnnouncements, fetchAnnouncements, loading } = useAnnouncements();
   const { toast } = useToast();
@@ -18,7 +48,7 @@ const AnnouncementPreviewCards = React.memo(() => {
   // Merge real and mock announcements
   const announcements = React.useMemo(() => {
     const now = new Date().toISOString();
-    const mockData: Announcement[] = mockVehicleAnnouncements.map((item) => ({
+    const mockData: Announcement[] = (mockVehicleAnnouncements as unknown as MockVehicleItemView[]).map((item) => ({
       id: item.id,
       title: item.title,
       description: item.description || "",

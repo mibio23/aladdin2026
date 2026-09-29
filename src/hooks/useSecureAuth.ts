@@ -4,6 +4,7 @@ import { validateUserInput } from '@/utils/securityValidators';
 import { useToast } from '@/components/ui/use-toast';
 import { authService } from '@/services/authService';
 import { cleanupAuthState, getSecureErrorMessage, validatePasswordClient } from '@/utils/authUtils';
+import { logger } from '@/utils/silentLogger';
 import { useSafeI18nWithRouter } from '@/lib/i18n/i18nHooks';
 
 export const useSecureAuth = () => {

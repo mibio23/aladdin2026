@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/contexts/useAuth';
 import { logger } from '@/utils/silentLogger';
 
@@ -29,7 +30,7 @@ export const useSecurityAudit = () => {
         p_action_type: event.actionType,
         p_resource_type: event.resourceType,
         p_resource_id: event.resourceId,
-        p_metadata: (event.metadata ?? {}) as Record<string, unknown>
+        p_metadata: (event.metadata ?? {}) as unknown as Json
       });
     } catch (error) {
       logger.error('[Security] Failed to log security event:', error);

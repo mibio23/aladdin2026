@@ -26,6 +26,30 @@ interface SingleCarouselProps {
   carouselId: number;
 }
 
+// Ligne brute renvoyée par Supabase pour la table hero_carousel_slides
+// (reprise de src/integrations/supabase/types.ts)
+interface HeroSlideRow {
+  id: string;
+  carousel_id: number;
+  display_order: number;
+  is_active: boolean;
+  title: string | null;
+  text_2: string | null;
+  text_3: string | null;
+  text_4: string | null;
+  text_5: string | null;
+  text_position: string | null;
+  image_url: string;
+  text_style: string;
+  text_color: string | null;
+  font_size: string | null;
+  font_family: string | null;
+  animation_type: string | null;
+  end_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 /**
  * FIX 1 — Compression automatique des images
  * - Images Supabase Storage : /object/public/ → /render/image/public/ + ?width=800&quality=75&format=webp
@@ -103,15 +127,20 @@ const SingleCarousel: React.FC<SingleCarouselProps> = ({ carouselId }) => {
         if (slidesData && slidesData.length > 0) {
           // Filter by end_at date if present
           const now = new Date();
-          const validSlides = slidesData.filter((s: Record<string, unknown>) => {
+          const validSlides = slidesData.filter((s: HeroSlideRow) => {
              if (!s.end_at) return true;
              return new Date(s.end_at) > now;
           });
 
           if (validSlides.length > 0) {
-            const formattedSlides = validSlides.map((s: Record<string, unknown>, index: number) => ({
+            const formattedSlides: Slide[] = validSlides.map((s: HeroSlideRow, index: number) => ({
               ...s,
-              localId: index + 1
+              localId: index + 1,
+              text_position: s.text_position as Slide['text_position'],
+              text_style: s.text_style as Slide['text_style'],
+              font_size: s.font_size as Slide['font_size'],
+              font_family: s.font_family as string,
+              animation_type: s.animation_type as Slide['animation_type'],
             }));
             setSlides(formattedSlides);
           } else {

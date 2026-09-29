@@ -1879,7 +1879,11 @@ const CreateAnnouncementPage: React.FC = () => {
          premium_end_at: formData.isPremium ? premiumEndAt : null,
          category_id: categoryIdForDb,
          subcategory_id: subcategoryIdForDb,
-         images: undefined, 
+         images: undefined,
+         // Colonne attribuée par la base (trigger) : le type généré la déclare
+         // obligatoire à l'insertion. Valeur `undefined` supprimée ci-dessous
+         // par la boucle "Remove undefined keys" avant l'appel Supabase.
+         global_announcement_number: undefined as unknown as number,
       };
 
       // Remove undefined keys
@@ -2450,7 +2454,7 @@ const CreateAnnouncementPage: React.FC = () => {
       let errorMessage = t('createAd.errors.createFailedDesc') || "Une erreur est survenue lors de la publication de votre annonce";
       
       // Cast explicite pour gérer les erreurs Supabase qui ne sont pas toujours instance de Error
-      const err = error as { code?: string; message?: string };
+      const err = error as { code?: string; message?: string; details?: string };
 
       // Gestion spécifique des erreurs connues
       if (err?.code === '22003' || (err?.message && err?.message.includes('numeric field overflow'))) {

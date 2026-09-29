@@ -46,7 +46,22 @@ const tokenize = (text: string): string[] => {
     .filter(t => (/[a-z]/.test(t) ? t.length >= 3 : t.length >= 2));
 };
 
-const mockAnnouncementTokenSets: Array<Set<string>> = mockVehicleAnnouncements.map(a => {
+// `MockVehicleAnnouncement extends Omit<Announcement, 'id'>` : comme `Announcement`
+// porte une signature d'index `[key: string]: unknown`, `Omit<>` retombe sur cette
+// seule signature et `title` ressort en `unknown` alors qu'il est `string` côté
+// données source. Vue typée locale des seuls champs consommés ci-dessous.
+interface MockVehicleAnnouncementTokenSource {
+  title: string;
+  vehicleDetails: {
+    brand: string;
+    model: string;
+    type: string;
+  };
+}
+
+const mockAnnouncementTokenSets: Array<Set<string>> = (
+  mockVehicleAnnouncements as unknown as MockVehicleAnnouncementTokenSource[]
+).map(a => {
   const tokens = new Set<string>();
   tokenize(a.title).forEach(t => tokens.add(t));
   tokenize(a.vehicleDetails.brand).forEach(t => tokens.add(t));

@@ -12,7 +12,8 @@ interface FastCategoryMenuProps {
 }
 
 // Mapping optimisé des icônes
-const ICON_MAP: Record<string, string> = {
+// Typé avec le prop `name` de LazyIcon (liste des icônes lazy-loadées)
+const ICON_MAP: Record<string, React.ComponentProps<typeof LazyIcon>['name']> = {
   "mode-habillement": "Shirt",
   "accessoires-mode-bijoux": "Gem", 
   "beaute-sante-bien-etre": "Heart",

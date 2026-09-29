@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { CreditCard, DollarSign, Save, RefreshCw, Key, Eye, EyeOff, MapPin, Wallet, Building } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import { logger } from '@/utils/silentLogger';
 
 interface PaymentSettings {
@@ -215,7 +216,7 @@ const PaymentSettingsPanel: React.FC = () => {
         .from('site_settings')
         .upsert({
           setting_key: 'stripe_payments',
-          setting_value: stripeSettings as unknown as Record<string, unknown>,
+          setting_value: stripeSettings as unknown as Json,
           is_active: isStripeActive,
           updated_at: new Date().toISOString()
         }, { onConflict: 'setting_key' });
@@ -227,7 +228,7 @@ const PaymentSettingsPanel: React.FC = () => {
         .from('site_settings')
         .upsert({
           setting_key: 'algerian_payments',
-          setting_value: algerianSettings as unknown as Record<string, unknown>,
+          setting_value: algerianSettings as unknown as Json,
           is_active: isAlgerianActive,
           updated_at: new Date().toISOString()
         }, { onConflict: 'setting_key' });
@@ -239,7 +240,7 @@ const PaymentSettingsPanel: React.FC = () => {
         .from('site_settings')
         .upsert({
           setting_key: 'paypal_payments',
-          setting_value: paypalSettings as unknown as Record<string, unknown>,
+          setting_value: paypalSettings as unknown as Json,
           is_active: isPaypalActive,
           updated_at: new Date().toISOString()
         }, { onConflict: 'setting_key' });
@@ -251,7 +252,7 @@ const PaymentSettingsPanel: React.FC = () => {
         .from('site_settings')
         .upsert({
           setting_key: 'card_payments',
-          setting_value: cardSettings as unknown as Record<string, unknown>,
+          setting_value: cardSettings as unknown as Json,
           is_active: isCardActive,
           updated_at: new Date().toISOString()
         }, { onConflict: 'setting_key' });
@@ -267,7 +268,7 @@ const PaymentSettingsPanel: React.FC = () => {
         .from('site_settings')
         .upsert({
           setting_key: 'premium_settings',
-          setting_value: premiumSettings as unknown as Record<string, unknown>,
+          setting_value: premiumSettings as unknown as Json,
           is_active: isPremiumActive,
           updated_at: new Date().toISOString()
         }, { onConflict: 'setting_key' });

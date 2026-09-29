@@ -17,9 +17,10 @@ import SEOHead from '@/components/SEO/SEOHead';
 
 interface PublicProfileData {
   id: string;
-  user_id: string;
+  user_id?: string;
   full_name?: string;
   display_name?: string;
+  bio?: string | null;
   phone?: string;
   wilaya?: string;
   commune?: string;

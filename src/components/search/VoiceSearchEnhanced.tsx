@@ -174,6 +174,24 @@ const phoneticDictionary = {
   // Ajoutez d'autres corrections selon les besoins
 };
 
+// API minimale de l'API Web Speech (SpeechRecognition) réellement consommée ici.
+interface SpeechRecognitionLike {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+}
+
+// Structure de l'événement `result` exploitée dans le handler onresult
+interface SpeechRecognitionEventLike {
+  resultIndex: number;
+  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }>;
+}
+
 const VoiceSearchEnhanced: React.FC<VoiceSearchEnhancedProps> = ({
   onVoiceResult,
   onPhoneticSearch,
@@ -226,9 +244,12 @@ const VoiceSearchEnhanced: React.FC<VoiceSearchEnhancedProps> = ({
 
   useEffect(() => {
     const isSupported = 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
-    
+
     if (isSupported) {
-      const SpeechRecognition = (window as unknown as Record<string, unknown>).SpeechRecognition || (window as unknown as Record<string, unknown>).webkitSpeechRecognition;
+      // Constructeur natif (SpeechRecognition / webkitSpeechRecognition) exposé sur window.
+      // Non couvert par les lib DOM standard : assertion bornée au niveau de cette frontière.
+      const SpeechRecognition = ((window as unknown as Record<string, unknown>).SpeechRecognition ||
+        (window as unknown as Record<string, unknown>).webkitSpeechRecognition) as new () => SpeechRecognitionLike;
       recognitionRef.current = new SpeechRecognition();
       
       if (recognitionRef.current) {

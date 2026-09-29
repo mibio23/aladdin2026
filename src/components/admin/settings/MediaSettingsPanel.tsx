@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import { logger } from "@/utils/silentLogger";
 import { Image, Video, Save, RefreshCw } from "lucide-react";
 
@@ -68,7 +69,7 @@ const MediaSettingsPanel: React.FC = () => {
         .from("site_settings")
         .upsert({
           setting_key: "media_compression",
-          setting_value: settings as unknown as Record<string, unknown>,
+          setting_value: settings as unknown as Json,
           is_active: true,
           updated_at: new Date().toISOString(),
         }, { onConflict: "setting_key" });

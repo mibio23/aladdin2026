@@ -10,6 +10,15 @@ import { useAuth } from "@/contexts/useAuth";
 import { LocalizedButtonLink } from "@/utils/linkUtils";
 import AuthDrawer from "../auth/AuthDrawer";
 import { Button } from "../ui/button";
+import type { ComponentProps, FC } from "react";
+
+// LocalizedButtonLink ne déclare pas `title` dans ses props mais le transmet au rendu
+// (spread {...props} jusqu'au <a>). Alias typé local pour conserver l'attribut tooltip
+// sans modifier le composant partagé.
+type TooltipButtonLinkProps = ComponentProps<typeof LocalizedButtonLink> & {
+  title?: string;
+};
+const LocalizedButtonLinkWithTooltip = LocalizedButtonLink as FC<TooltipButtonLinkProps>;
 
 const HeaderUserActions = () => {
   const { t, isRTL } = useSafeI18nWithRouter();
@@ -57,7 +66,7 @@ const HeaderUserActions = () => {
       
       {/* Quick Action Icons */}
       <div className="flex items-center gap-0.5">
-        <LocalizedButtonLink
+        <LocalizedButtonLinkWithTooltip
           to="/deposer-annonce"
           variant="ghost"
           size="sm"
@@ -65,9 +74,9 @@ const HeaderUserActions = () => {
           title={t('header.postAd')}
         >
           <PlusCircle className="h-5 w-5" />
-        </LocalizedButtonLink>
-        
-        <LocalizedButtonLink
+        </LocalizedButtonLinkWithTooltip>
+
+        <LocalizedButtonLinkWithTooltip
           to="/creer-boutique"
           variant="ghost"
           size="sm"
@@ -75,9 +84,9 @@ const HeaderUserActions = () => {
           title={t('header.createShop')}
         >
           <Store className="h-5 w-5" />
-        </LocalizedButtonLink>
-        
-        <LocalizedButtonLink
+        </LocalizedButtonLinkWithTooltip>
+
+        <LocalizedButtonLinkWithTooltip
           to="/deposer-offre-metier"
           variant="ghost"
           size="sm"
@@ -85,7 +94,7 @@ const HeaderUserActions = () => {
           title={t('header.search')}
         >
           <Briefcase className="h-5 w-5" />
-        </LocalizedButtonLink>
+        </LocalizedButtonLinkWithTooltip>
         
         <span className={iconBtnClass + " cursor-pointer"}>
           <ThemeToggle />

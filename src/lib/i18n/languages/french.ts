@@ -533,11 +533,10 @@ const frenchTranslations = {
   // Create Ad - Imported from ./french/createAd
 
   // Product conditions
-  'announcements.condition.likeNew': 'Comme neuf',
+  // ('announcements.condition.likeNew' et .poor supprimés ici : doublons exacts de la section Common ci-dessus)
   'announcements.condition.tresBon': 'Très bon état',
   'announcements.condition.bon': 'Bon état',
   'announcements.condition.correct': 'État correct',
-  'announcements.condition.poor': 'À rénover',
 
   // Create Shop
   'createShop.title': 'Créer votre boutique',
@@ -1228,9 +1227,6 @@ const frenchTranslations = {
   'metiers.favoriteRemoveError': 'Impossible de retirer le favori',
   'metiers.favoriteAddError': 'Impossible d\'ajouter aux favoris',
 
-  // HomePage
-  'common.loading': 'Chargement...',
-
   // CreateAnnouncement residuals
   'createAd.errors.priceTooHigh': 'Le prix indiqué est trop élevé. Veuillez vérifier le montant ou contacter le support.',
   'createAd.errors.confirmDeleteDraft': 'Voulez-vous vraiment supprimer ce brouillon et annuler ?',
@@ -1290,12 +1286,10 @@ const frenchTranslations = {
   'createShop.confirmDeleteDraft': 'Voulez-vous vraiment supprimer ce brouillon et annuler ?',
 
   // Batch 4 — Remaining user-facing strings
-  'common.notSpecified': 'Non spécifié',
+  // (notSpecified / contact / cancel supprimés ici : doublons exacts de la section Common)
   'common.notSpecifiedFemale': 'Non spécifiée',
-  'common.contact': 'Contacter',
   'common.contactOnRequest': 'Contact sur demande',
   'common.noPhoneAvailable': 'Aucun numéro de téléphone disponible',
-  'common.cancel': 'Annuler',
   'common.sending': 'Envoi...',
   'common.linkCopiedToast': 'Lien copié',
   'common.linkCopiedOfferDesc': 'Le lien de cette offre a été copié.',

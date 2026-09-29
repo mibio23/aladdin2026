@@ -18,7 +18,6 @@ const PremiumAnnouncementsSection = React.lazy(() => import("@/components/home/P
 const DiscoverShopsSection = React.lazy(() => import("@/components/home/DiscoverShopsSection"));
 const TradesAndRepairersSection = React.lazy(() => import("@/components/home/TradesAndRepairersSection"));
 const PopularSearchedAnnouncementsSection = React.lazy(() => import("@/components/home/PopularSearchedAnnouncementsSection"));
-const AdvancedSearchBar = React.lazy(() => import("@/components/home/AdvancedSearchBar"));
 const DatabaseAdvertisingCarousel = React.lazy(() => import("@/components/home/DatabaseAdvertisingCarousel"));
 
 const LazySection: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -29,7 +28,7 @@ const LazySection: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 const Index = () => {
   const popularCategories = usePopularCategories();
-  const { _t, language } = useSafeI18nWithRouter();
+  const { t: _t, language } = useSafeI18nWithRouter();
   const [jobOffersCount, setJobOffersCount] = useState<number | null>(null);
   const [shopsCount, setShopsCount] = useState<number | null>(null);
   const [totalCount, setTotalCount] = useState<number | null>(null);

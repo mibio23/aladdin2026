@@ -178,7 +178,8 @@ const BannerForm: React.FC<BannerFormProps> = ({ banner, onSave, onCancel }) => 
         imageUrl = await uploadImage();
       }
 
-      const bannerData: Partial<AdvertisingBanner> & { [key: string]: any } = {
+      // `title` est requis par le type Insert de advertising_banners ; il provient de formData (string).
+      const bannerData: Partial<AdvertisingBanner> & { title: string } = {
         ...formData,
         image_url: imageUrl || undefined,
         end_at: isPermanent ? undefined : (endAtLocal ? new Date(endAtLocal).toISOString() : undefined),

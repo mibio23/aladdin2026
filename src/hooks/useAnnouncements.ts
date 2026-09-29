@@ -7,6 +7,7 @@ import { useSafeI18nWithRouter } from '@/lib/i18n/i18nContextWithRouter';
 import { searchService } from '@/services/searchService';
 import { SortOption } from '@/types/search';
 import type { AnnouncementAttributes } from '@/integrations/supabase/types.extended';
+import type { TablesInsert } from '@/integrations/supabase/types';
 
 // Cache intelligent pour les performances avec invalidation rapide
 const announcementsCache = new Map<string, { data: Announcement[], totalCount?: number, timestamp: number }>();
@@ -502,8 +503,9 @@ export const useAnnouncements = () => {
 
       const { data, error } = await supabase
         .from('announcements')
-         
-        .insert(announcementPayload)
+
+        // `global_announcement_number` est généré côté DB (séquence) : payload inchangé, typage aligné sur TablesInsert.
+        .insert(announcementPayload as unknown as TablesInsert<'announcements'>)
         .select()
         .single();
 

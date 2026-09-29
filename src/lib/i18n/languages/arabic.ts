@@ -542,8 +542,8 @@ const arabicTranslations = {
   'profile.countryPlaceholder': 'اختر البلد',
   'profile.biography': 'السيرة الذاتية',
   'profile.biographyDesc': 'قدّم نفسك باختصار',
-  'profile.characters': 'أحرف',
-  
+  // ('profile.characters' défini plus bas avec la valeur effective 'حرف')
+
   // My Ads
   'myAds.title': 'إعلاناتي',
   'myAds.subtitle': 'إدارة جميع إعلاناتي المنشورة',
@@ -1229,9 +1229,6 @@ const arabicTranslations = {
   'metiers.favoriteRemoveError': 'تعذر إزالة المفضلة',
   'metiers.favoriteAddError': 'تعذر الإضافة إلى المفضلة',
 
-  // HomePage
-  'common.loading': 'جاري التحميل...',
-
   // CreateAnnouncement residuals
   'createAd.errors.priceTooHigh': 'السعر المُدخل مرتفع جداً. يرجى التحقق من المبلغ أو الاتصال بالدعم.',
   'createAd.errors.confirmDeleteDraft': 'هل أنت متأكد من حذف هذه المسودة والإلغاء؟',
@@ -1244,7 +1241,6 @@ const arabicTranslations = {
   'profile.phoneSecondaryLabel': 'الهاتف الثانوي',
   'profile.phoneTertiaryLabel': 'الهاتف الثالث',
   'profile.addressLabel': 'العنوان الدقيق',
-  'profile.location': 'الموقع',
   'profile.surnom': '(لقب)',
   'profile.bioPlaceholderShort': 'حدثنا عن نفسك...',
   'profile.characters': 'حرف',
@@ -1279,12 +1275,10 @@ const arabicTranslations = {
   'createShop.uploadError': 'خطأ في الرفع',
   'createShop.confirmDeleteDraft': 'هل أنت متأكد من حذف هذه المسودة والإلغاء؟',
 
-  'common.notSpecified': 'غير محدد',
+  // (notSpecified / contact / cancel supprimés ici : doublons de la section Common)
   'common.notSpecifiedFemale': 'غير محددة',
-  'common.contact': 'اتصل',
   'common.contactOnRequest': 'الاتصال عند الطلب',
   'common.noPhoneAvailable': 'لا يوجد رقم هاتف متاح',
-  'common.cancel': 'إلغاء',
   'common.sending': 'جاري الإرسال...',
   'common.linkCopiedToast': 'تم نسخ الرابط',
   'common.linkCopiedOfferDesc': 'تم نسخ رابط العرض.',

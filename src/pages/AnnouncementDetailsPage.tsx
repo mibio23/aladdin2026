@@ -19,6 +19,8 @@ import { useLanguageNavigation } from "@/hooks/useLanguageNavigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { vehicleDictionary } from "@/data/search/vehicleDictionary";
 import { generalAnnouncements } from '@/data/mock/generalAnnouncements';
+import { mockVehicleAnnouncements } from '@/data/mock/vehicleAnnouncements';
+import type { SubCategory, SubSubCategory } from "@/data/categoryTypes";
 import ReportModal from "@/components/common/ReportModal";
 import { useSecureContact } from "@/hooks/useSecureContact";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -28,7 +30,7 @@ import SEOHead from "@/components/SEO/SEOHead";
 import { mergeOfficialAndSupabaseCategories, useCategories } from "@/services/supabaseCategoriesService";
 
 // Extended type definition to include all new fields
-type DetailedAnnouncement = Announcement & {
+type DetailedAnnouncement = AnnouncementType & {
   global_announcement_number?: number;
   global_listing_number?: number;
   phone_number_masked?: string;
@@ -74,6 +76,12 @@ type DetailedAnnouncement = Announcement & {
   documentation?: string[];
   
   // Standard fields
+  category?: string;
+  subcategory?: string;
+  phoneNumber?: string | null;
+  imageUrls?: string[];
+  imageUrl?: string;
+  shopName?: string | null;
   wilaya?: string;
   commune?: string;
   views_count?: number;
@@ -116,7 +124,9 @@ type DetailedAnnouncement = Announcement & {
 
 type SellerProfile = {
   public_user_id: number | null;
-  full_name: string | null;
+  full_name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
   avatar_url: string | null;
   created_at: string | null;
   wilaya: string | null;
@@ -128,7 +138,7 @@ const AnnouncementDetailsPage: React.FC = () => {
   const { toast } = useToast();
   const { user } = useAuth();
   const { t, language: currentLanguage } = useSafeI18nWithRouter();
-  const { _getSecureAnnouncementDetails: _getSecureAnnouncementDetails } = useSecureContact();
+  const { getSecureAnnouncementDetails: _getSecureAnnouncementDetails } = useSecureContact();
   const isRTL = currentLanguage === 'ar';
   const { getLocalizedPath } = useLanguageNavigation();
   const [showContactModal, setShowContactModal] = useState(false);
@@ -217,8 +227,8 @@ const AnnouncementDetailsPage: React.FC = () => {
         last_name: "Test",
         avatar_url: null,
         created_at: new Date().toISOString(),
-        wilaya: mockAnnouncement.wilaya,
-        commune: mockAnnouncement.location,
+        wilaya: mockAnnouncement.wilaya as string,
+        commune: mockAnnouncement.location as string,
       });
     };
 
@@ -328,8 +338,8 @@ const AnnouncementDetailsPage: React.FC = () => {
           (translatedCategoryName && translatedCategoryName !== categoryTranslationKey && !translatedCategoryName.startsWith('categories.')
             ? translatedCategoryName
             : '') ||
-          (typeof announcementData.category === 'string' && announcementData.category !== announcementData.category_id
-            ? announcementData.category
+          (typeof announcementRecord.category === 'string' && announcementRecord.category !== announcementData.category_id
+            ? announcementRecord.category
             : '') ||
           t('createAd.category');
         
@@ -337,7 +347,7 @@ const AnnouncementDetailsPage: React.FC = () => {
         let subName = subId || '';
         let subSlug = '';
         if (subId) {
-          const findInSubs = (subs: Array<{ id?: string; slug?: string; name: string; subcategories?: unknown[] }>): string => {
+          const findInSubs = (subs: Array<SubCategory | SubSubCategory>): string => {
             for (const s of subs) {
               if (s.id === subId || s.slug === subId) return s.name;
               if (s.subcategories) {
@@ -351,7 +361,7 @@ const AnnouncementDetailsPage: React.FC = () => {
             findInSubs(categoryFromMenu?.subcategories || []) ||
             findInSubs(menuCategories.flatMap(c => c.subcategories || []));
 
-          const findSlugInSubs = (subs: Array<{ id?: string; slug?: string; subcategories?: unknown[] }>): string => {
+          const findSlugInSubs = (subs: Array<SubCategory | SubSubCategory>): string => {
             for (const s of subs) {
               if (s.id === subId || s.slug === subId) return s.slug || '';
               if (s.subcategories) {
@@ -426,12 +436,14 @@ const AnnouncementDetailsPage: React.FC = () => {
           const { data: similarData } = await supabase.from('announcements').select('*').eq('category_id', announcementData.category_id).neq('id', id).limit(3);
           if (similarData) {
             const userIds = [...new Set(similarData.map((item: Record<string, unknown>) => item.user_id as string).filter(Boolean))];
-            const profilesMap: Record<string, { first_name?: string; last_name?: string; avatar_url?: string; user_id: string }> = {};
+            const profilesMap: Record<string, { full_name?: string | null; first_name?: string; last_name?: string; avatar_url?: string; user_id: string }> = {};
             if (userIds.length > 0) {
               const { data: pData } = await supabase.from('profiles_public').select('user_id, full_name, avatar_url').in('user_id', userIds);
               if (pData) pData.forEach(p => { profilesMap[p.user_id] = p; });
             }
-            setSimilarAnnouncements(similarData.map((item: Record<string, unknown>) => ({
+            setSimilarAnnouncements(similarData.map((item: Record<string, unknown>) => {
+              const itemProfile = typeof item.user_id === 'string' ? profilesMap[item.user_id] : undefined;
+              return ({
               ...item,
               id: item.id,
               title: item.title,
@@ -453,12 +465,13 @@ const AnnouncementDetailsPage: React.FC = () => {
                   item.category_slug ||
                   item.category_id
               },
-              profiles: profilesMap[item.user_id] ? {
-                full_name: profilesMap[item.user_id].full_name || '',
-                id: profilesMap[item.user_id].user_id,
-                avatar_url: profilesMap[item.user_id].avatar_url
+              profiles: itemProfile ? {
+                full_name: itemProfile.full_name || '',
+                id: itemProfile.user_id,
+                avatar_url: itemProfile.avatar_url
               } : undefined
-            })) as AnnouncementType[]);
+              });
+            }) as AnnouncementType[]);
           }
         }
 

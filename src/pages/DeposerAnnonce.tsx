@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -1034,6 +1035,10 @@ const DeposerAnnonce = () => {
         user_id: user.id,
         status: 'active',
         expires_at: formData.expires_at ? new Date(formData.expires_at).toISOString() : new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+        // Colonne attribuée par la base (trigger) : le type généré la déclare
+        // obligatoire à l'insertion. `undefined` est éliminé du payload HTTP
+        // par JSON.stringify (clé ignorée), comportement inchangé.
+        global_announcement_number: undefined as unknown as number,
         ...derivedColumns,
       };
 

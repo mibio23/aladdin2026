@@ -18,6 +18,31 @@ import SubcategoryHeader from "@/components/category/SubcategoryHeader";
 import FiltersPanel from "@/components/category/FiltersPanel";
 import SimilarCategories from "@/components/category/SimilarCategories";
 
+/** Format "legacy" des annonces mappées depuis la vue announcements_public pour LegacyAnnouncementCard */
+interface LegacyAnnouncementItem {
+  id: string;
+  title: string;
+  price: number;
+  location: string;
+  imageUrl: string;
+  imageUrls: string[];
+  date: string;
+  category: string;
+  categorySlug: string;
+  categoryName: string;
+  phoneNumber: string;
+  isActive: boolean;
+  isFeatured: boolean;
+  isUrgent: boolean;
+  description: string;
+  user_id: string;
+  wilaya: string;
+  currency: string;
+  // Props optionnelles lues par le rendu mais non fournies par le mapping
+  isOnline?: boolean;
+  isProfessional?: boolean;
+}
+
 const SubcategoryPage = () => {
   const { slug, subslug } = useParams<{ slug: string; subslug: string }>();
   const { t, language } = useSafeI18nWithRouter();
@@ -25,8 +50,8 @@ const SubcategoryPage = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [category, setCategory] = useState<MenuCategory | null>(null);
   const [subcategory, setSubcategory] = useState<SubCategory | null>(null);
-  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
-  const [filteredAnnouncements, setFilteredAnnouncements] = useState<Announcement[]>([]);
+  const [announcements, setAnnouncements] = useState<LegacyAnnouncementItem[]>([]);
+  const [filteredAnnouncements, setFilteredAnnouncements] = useState<LegacyAnnouncementItem[]>([]);
   const [showFilters, setShowFilters] = useState(false);
   const [loadingAnnouncements, setLoadingAnnouncements] = useState(false);
 

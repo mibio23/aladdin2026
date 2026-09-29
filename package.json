@@ -15,7 +15,7 @@
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
     "test:supabase": "node scripts/ops/test-supabase-migration.js",
     "lint": "eslint src/ --ext .ts,.tsx --max-warnings 50",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "prepare": "husky",
     "generate:sitemap": "node scripts/ops/generate-sitemap.js",
     "audit:form": "node scripts/ops/audit-form-supabase.js",

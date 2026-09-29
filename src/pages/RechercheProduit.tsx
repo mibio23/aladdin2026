@@ -279,7 +279,7 @@ const RechercheProduit: React.FC = () => {
                     <SelectValue placeholder={text.selectCategory[language as keyof typeof text.selectCategory] || text.selectCategory.fr} />
                   </SelectTrigger>
                   <SelectContent>
-                    {categories.map((category) => (
+                    {categoryOptions.map((category) => (
                       <SelectItem key={category.key} value={category.key}>
                         {category.labels[language as keyof typeof category.labels] || category.labels.fr}
                       </SelectItem>

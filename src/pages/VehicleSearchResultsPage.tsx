@@ -28,6 +28,7 @@ import { toast } from 'sonner';
 import { formatRelativeTime } from '@/lib/utils/dateUtils';
 import WilayaFilter from "@/components/search/WilayaFilter";
 import { mockVehicleAnnouncements } from '@/data/mock/vehicleAnnouncements';
+import type { VehicleAttribute } from '@/data/mock/vehicleAnnouncements';
 import { wilayas } from '@/data/wilayaData';
 import { coerceWilayaCode, extractWilayaCodeFromText, normalizeArabicDiacritics, normalizeLatin } from '@/utils/distanceUtils';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -80,6 +81,27 @@ interface VehicleResultItem {
     type: string;
   };
 }
+
+/**
+ * MockVehicleAnnouncement (dans vehicleAnnouncements.ts) étend Omit<Announcement, 'id'>
+ * alors que Announcement possède une index signature `[key: string]: unknown` : le Omit
+ * résorbe les propriétés nommées dans l'index signature et les typent `unknown`.
+ * Ce type alias local restaure le typage précis des champs réellement utilisés.
+ */
+type MockVehicleAnnouncementSource = {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  currency: string;
+  location: string;
+  wilaya: string;
+  images: string[];
+  condition: string;
+  is_urgent: boolean;
+  created_at: string;
+  vehicleDetails: VehicleAttribute;
+};
 
 const normalizeText = (text: string) =>
   (text || '')
@@ -385,7 +407,7 @@ const VehicleSearchResultsPage = () => {
   const papers = useMemo(() => vehicleDictionary.filter(i => i.type === 'paper'), []);
 
   const normalizedMockVehicles: VehicleResultItem[] = useMemo(() => {
-    return mockVehicleAnnouncements.map(item => ({
+    return (mockVehicleAnnouncements as MockVehicleAnnouncementSource[]).map(item => ({
       id: item.id,
       title: item.title,
       description: item.description,

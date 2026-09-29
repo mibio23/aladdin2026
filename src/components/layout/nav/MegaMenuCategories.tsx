@@ -5,7 +5,6 @@ import React from "react";
 import { LocalizedLink } from "@/utils/linkUtils";
 import { mergeOfficialAndSupabaseCategories, useCategories } from "@/services/supabaseCategoriesService";
 import { getRealisticIcon } from "@/data/categories/icons/realisticIconMapping";
-import { getSubcategoryEmoji } from "@/data/categories/icons/emojiMapping";
 import "@/styles/modern-menu.css";
 
 const MegaMenuCategories = () => {

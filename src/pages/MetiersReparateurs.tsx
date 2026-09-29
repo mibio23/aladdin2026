@@ -846,7 +846,7 @@ const MetiersReparateurs: React.FC = () => {
 
                 const handleFavorite = async (e: React.MouseEvent) => {
                   e.stopPropagation();
-                  await toggleFavorite(announcement.id);
+                  await toggleProFavorite(announcement.id);
                 };
 
                 return (

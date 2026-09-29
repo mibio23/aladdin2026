@@ -55,7 +55,7 @@ import SEOHead from '@/components/SEO/SEOHead';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { wilayas } from '@/data/wilayaData';
 import { communes } from '@/data/communeData';
-import type { ShopSocialMedia, ShopOpeningHours } from '@/integrations/supabase/types.extended';
+import type { ShopSocialMedia } from '@/integrations/supabase/types.extended';
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -260,9 +260,9 @@ const ShopDetails: React.FC = () => {
             whatsappNumber: data.whatsapp_number,
             mainCategory: data.main_category,
             socialMedia: (data.social_media as ShopSocialMedia | null) ?? undefined,
-            openingHours: (data.opening_hours as ShopOpeningHours | null) ?? undefined,
-            deliveryOptions: (data.delivery_options as string[] | null) ?? undefined,
-            paymentMethods: (data.payment_methods as string[] | null) ?? undefined,
+            openingHours: (data.opening_hours as Shop['openingHours'] | null) ?? undefined,
+            deliveryOptions: (data.delivery_options as Shop['deliveryOptions'] | null) ?? undefined,
+            paymentMethods: (data.payment_methods as Shop['paymentMethods'] | null) ?? undefined,
             rating: data.rating || 0, // Utiliser la vraie note ou 0
             reviewCount: data.review_count || 0, // Utiliser le vrai count ou 0
             followerCount: data.view_count || 0,
@@ -656,7 +656,7 @@ const ShopDetails: React.FC = () => {
     });
 
   const localizedShopAddress = localizeLocationText(shop?.address || '') || [localizeCommune(shop?.commune, shop?.wilaya), localizeWilaya(shop?.wilaya)].filter(Boolean).join(', ');
-  const _localizedShopWilaya = localizeWilaya(shop?.wilaya);
+  const localizedShopWilaya = localizeWilaya(shop?.wilaya);
   const _localizedShopCommune = localizeCommune(shop?.commune, shop?.wilaya);
 
   if (loading) {

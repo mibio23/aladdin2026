@@ -113,11 +113,11 @@ const localizeLabel = (s: string | undefined, language: string, kind?: string) =
 
 const getVehicleCardData = (announcement: Record<string, unknown>) => {
   const details =
-    announcement?.vehicleDetails ??
-    announcement?.vehicle_details ??
-    announcement?.vehicleDetailsPublic ??
-    undefined;
-  const attributes = announcement?.attributes;
+    (announcement?.vehicleDetails ??
+      announcement?.vehicle_details ??
+      announcement?.vehicleDetailsPublic ??
+      undefined) as Record<string, unknown> | undefined;
+  const attributes = announcement?.attributes as Record<string, unknown> | undefined;
 
   const registrationDate =
     details?.registration_date ??
@@ -538,6 +538,8 @@ const CategorySection = ({
         <SmartAnnouncementsGrid itemsPerRow={3}>
           {announcements.slice(0, maxItems).map((announcement) => {
             const ann = announcement as unknown as Record<string, unknown>;
+            // Vue typée locale de la relation `categories` (colonne jointe Supabase)
+            const annCategories = ann.categories as { slug?: string } | null | undefined;
             const { year, fuel, transmission, mileage } = getVehicleCardData(ann);
             const { storage, ram, batteryHealth } = getTelephonieCardData(ann);
             const { surface, rooms, bedrooms, floor, furnished } = getRealEstateCardData(ann);
@@ -577,7 +579,7 @@ const CategorySection = ({
               category.slug === "telephonie" ||
               ann.category_id === "telephonie" ||
               ann.categorySlug === "telephonie" ||
-              ann.categories?.slug === "telephonie";
+              annCategories?.slug === "telephonie";
             const hasStorage = typeof storage === "string" && storage.trim().length > 0;
             const hasRam = typeof ram === "string" && ram.trim().length > 0;
             const hasBatteryHealth = typeof batteryHealth === "string" && batteryHealth.trim().length > 0;
@@ -587,7 +589,7 @@ const CategorySection = ({
               category.slug === "immobilier-maison" ||
               ann.category_id === "immobilier-maison" ||
               ann.categorySlug === "immobilier-maison" ||
-              ann.categories?.slug === "immobilier-maison";
+              annCategories?.slug === "immobilier-maison";
             const hasSurface = typeof surface === "number" && Number.isFinite(surface) && surface > 0;
             const hasRooms = typeof rooms === "number" && Number.isFinite(rooms) && rooms > 0;
             const hasBedrooms = typeof bedrooms === "number" && Number.isFinite(bedrooms) && bedrooms > 0;
@@ -597,7 +599,7 @@ const CategorySection = ({
               category.slug === "informatique-electronique" ||
               ann.category_id === "informatique-electronique" ||
               ann.categorySlug === "informatique-electronique" ||
-              ann.categories?.slug === "informatique-electronique";
+              annCategories?.slug === "informatique-electronique";
             const hasCompStorage = typeof compStorage === "string" && compStorage.trim().length > 0;
             const hasCompRam = typeof compRam === "string" && compRam.trim().length > 0;
             const hasCompScreen = typeof compScreen === "string" && compScreen.trim().length > 0;
@@ -611,20 +613,20 @@ const CategorySection = ({
               category.slug === "velo-cyclisme-equipements" ||
               ann.category_id === "velo-cyclisme-equipements" ||
               ann.categorySlug === "velo-cyclisme-equipements" ||
-              ann.categories?.slug === "velo-cyclisme-equipements";
+              annCategories?.slug === "velo-cyclisme-equipements";
             const isVehicle =
               category.slug === "vehicules" ||
               ann.category_id === "vehicules" ||
               ann.categorySlug === "vehicules" ||
-              ann.categories?.slug === "vehicules" ||
+              annCategories?.slug === "vehicules" ||
               category.slug === "vehicules-equipements" ||
               ann.category_id === "vehicules-equipements" ||
               ann.categorySlug === "vehicules-equipements" ||
-              ann.categories?.slug === "vehicules-equipements" ||
+              annCategories?.slug === "vehicules-equipements" ||
               category.slug === "vehicules-camions-motos" ||
               ann.category_id === "vehicules-camions-motos" ||
               ann.categorySlug === "vehicules-camions-motos" ||
-              ann.categories?.slug === "vehicules-camions-motos";
+              annCategories?.slug === "vehicules-camions-motos";
             const hasFrame = typeof frameSize === "string" && frameSize.trim().length > 0;
             const hasWheel = typeof wheelSize === "string" && wheelSize.trim().length > 0;
             const hasFrameMaterial = typeof frameMaterial === "string" && frameMaterial.trim().length > 0;
@@ -825,7 +827,7 @@ const CategorySection = ({
                       </span>
                       {hasCreatedAt ? (
                         <span className="text-sm font-bold text-slate-500 dark:text-slate-400">
-                          {formatRelativeTime(createdAt)}
+                          {formatRelativeTime(createdAt as string)}
                         </span>
                       ) : null}
                     </div>

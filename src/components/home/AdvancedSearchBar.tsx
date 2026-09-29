@@ -28,7 +28,7 @@ const AdvancedSearchBar = React.memo(() => {
   const [isSearching, setIsSearching] = useState(false);
   const [distance, setDistance] = useState(50);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 50000]);
-  const [selectedLocation, setSelectedLocation] = useState<string>("");
+  const [selectedLocation] = useState<string>("");
   const [selectedCondition, setSelectedCondition] = useState<string>("");
   const [selectedWilaya, setSelectedWilaya] = useState("");
   const [timeoutRef, setTimeoutRef] = useState<ReturnType<typeof setTimeout> | null>(null);

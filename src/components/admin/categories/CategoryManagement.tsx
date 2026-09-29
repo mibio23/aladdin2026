@@ -26,10 +26,18 @@ interface CategoryData {
   isActive: boolean;
   sortOrder: number;
   announcementCount: number;
+  icon?: string | null;
   seoTitle?: string;
   seoDescription?: string;
   metaTags?: string[];
 }
+
+type MenuNode = {
+  id?: string;
+  name: string;
+  slug: string;
+  subcategories?: MenuNode[];
+};
 
 const CategoryManagement = () => {
   const [categories, setCategories] = useState<CategoryData[]>([]);
@@ -53,18 +61,18 @@ const CategoryManagement = () => {
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
   const buildTreeFromMenu = (
-    items: Array<{ name: string; slug: string; subcategories?: Array<{ name: string; slug: string; subcategories?: unknown[] }> }>,
+    items: MenuNode[],
     parentPath: string | undefined,
     isRoot: boolean,
     rootCounts: Map<string, number>,
     subCounts: Map<string, number>
   ): CategoryData[] => {
     return items.map((item, index) => {
-      const nodeId = typeof (item as { id?: unknown }).id === "string" && (item as { id?: string }).id
-        ? (item as { id: string }).id
+      const nodeId = typeof item.id === "string" && item.id
+        ? item.id
         : (parentPath ? `${parentPath}/${item.slug}` : item.slug);
       const children = buildTreeFromMenu(
-        (item.subcategories || []) as Array<{ name: string; slug: string; subcategories?: Array<{ name: string; slug: string; subcategories?: unknown[] }> }>,
+        item.subcategories || [],
         nodeId,
         false,
         rootCounts,
@@ -106,14 +114,14 @@ const CategoryManagement = () => {
         const rootCounts = new Map<string, number>();
         const subCounts = new Map<string, number>();
 
-        const rootRows = (rootCategoryCountRes?.data || []) as Array<{ category_slug?: string; count?: number }>;
+        const rootRows = (rootCategoryCountRes?.data || []) as Array<{ category_slug?: string; count?: string | number }>;
         rootRows.forEach((row) => {
           if (typeof row?.category_slug === 'string') {
             rootCounts.set(row.category_slug, Number(row.count || 0));
           }
         });
 
-        const subRows = (subCategoryCountRes?.data || []) as Array<{ subcategory_id?: string; count?: number }>;
+        const subRows = (subCategoryCountRes?.data || []) as Array<{ subcategory_id?: string; count?: string | number }>;
         subRows.forEach((row) => {
           if (typeof row?.subcategory_id === 'string') {
             subCounts.set(row.subcategory_id, Number(row.count || 0));
@@ -121,7 +129,7 @@ const CategoryManagement = () => {
         });
 
         const tree = buildTreeFromMenu(
-          menu as Array<{ name: string; slug: string; subcategories?: Array<{ name: string; slug: string; subcategories?: unknown[] }> }>,
+          menu as MenuNode[],
           undefined,
           true,
           rootCounts,
@@ -198,7 +206,7 @@ const CategoryManagement = () => {
           is_active: categoryData.isActive ?? true,
         };
 
-        const { error } = await supabase.from("categories").insert(insertPayload as Record<string, unknown>);
+        const { error } = await supabase.from("categories").insert(insertPayload);
         if (error) throw error;
 
         toast({
@@ -320,7 +328,7 @@ const CategoryManagement = () => {
           return null;
         }
         if (item.children.length === 0) return item;
-        const childResult = removeCategoryById(item.children, categoryId);
+        const childResult = _removeCategoryById(item.children, categoryId);
         if (childResult.removed) removed = childResult.removed;
         return { ...item, children: childResult.tree };
       })
@@ -391,7 +399,7 @@ const CategoryManagement = () => {
       if (category.children.length > 0) {
         return {
           ...category,
-          children: updateCategoryInTree(category.children, categoryId, updates)
+          children: _updateCategoryInTree(category.children, categoryId, updates)
         };
       }
       return category;
@@ -403,7 +411,7 @@ const CategoryManagement = () => {
       .filter(category => category.id !== categoryId)
       .map((category) => ({
         ...category,
-        children: category.children.length > 0 ? removeCategoryFromTree(category.children, categoryId) : category.children,
+        children: category.children.length > 0 ? _removeCategoryFromTree(category.children, categoryId) : category.children,
       }));
   };
 
@@ -418,7 +426,7 @@ const CategoryManagement = () => {
       if (category.children.length > 0) {
         return {
           ...category,
-          children: addChildToCategory(category.children, parentId, newCategory)
+          children: _addChildToCategory(category.children, parentId, newCategory)
         };
       }
       return category;

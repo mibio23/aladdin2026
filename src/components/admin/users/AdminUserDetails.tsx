@@ -585,11 +585,11 @@ const AdminUserDetails = () => {
         </CardHeader>
         <CardContent>
           <div className="mb-3 flex items-center gap-2">
-            <Button variant="destructive" size="sm" disabled={acting} onClick={hideAllBanners}>
+            <Button variant="destructive" size="sm" disabled={acting} onClick={() => void hideAllBanners()}>
               <EyeOff className="w-4 h-4 mr-1" />
               Masquer toutes les bannières
             </Button>
-            <Button variant="outline" size="sm" disabled={acting} onClick={showAllBanners}>
+            <Button variant="outline" size="sm" disabled={acting} onClick={() => void showAllBanners()}>
               Réactiver toutes les bannières
             </Button>
           </div>
@@ -633,11 +633,11 @@ const AdminUserDetails = () => {
           <CardDescription>Total: {announcementsCount}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button variant="destructive" size="sm" disabled={acting} onClick={hideAllAnnouncements}>
+          <Button variant="destructive" size="sm" disabled={acting} onClick={() => void hideAllAnnouncements()}>
             <EyeOff className="w-4 h-4 mr-1" />
             Masquer toutes les annonces
           </Button>
-          <Button variant="outline" size="sm" className="ml-2" disabled={acting} onClick={showAllAnnouncements}>
+          <Button variant="outline" size="sm" className="ml-2" disabled={acting} onClick={() => void showAllAnnouncements()}>
             Réactiver toutes les annonces
           </Button>
         </CardContent>
@@ -674,7 +674,7 @@ const AdminUserDetails = () => {
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-            <Button variant={profile.profile_locked ? "outline" : "destructive"} disabled={acting || isProtectedAdminAccount || !canManageSuspension} onClick={toggleSuspendAccount}>
+            <Button variant={profile.profile_locked ? "outline" : "destructive"} disabled={acting || isProtectedAdminAccount || !canManageSuspension} onClick={() => void toggleSuspendAccount()}>
                     {profile.profile_locked ? (
                       <Undo2 className="w-4 h-4 mr-1" />
                     ) : (
