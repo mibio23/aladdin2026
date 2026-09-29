@@ -90,7 +90,7 @@ const PaymentSuccessPage: React.FC = () => {
     };
 
     verifyAndFetch();
-  }, [announcementId, sessionId, paymentType, mode, toast]);
+  }, [announcementId, sessionId, paymentType, mode, toast, t]);
 
   const getPaymentTypeInfo = () => {
     switch (paymentType) {

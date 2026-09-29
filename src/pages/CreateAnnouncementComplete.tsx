@@ -836,7 +836,7 @@ const CreateAnnouncementPage: React.FC = () => {
         toast({ title: t('createAd.errors.draftDeleted'), description: t('createAd.errors.draftDeletedDesc') });
       }
     }
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   const resetAnnouncementForm = useCallback(() => {
     setFormData(INITIAL_FORM_DATA);
@@ -1157,7 +1157,7 @@ const CreateAnnouncementPage: React.FC = () => {
     };
 
     fetchAnnouncement();
-  }, [id, user, isEditing, navigate, toast, navigateWithLanguage]);
+  }, [id, user, isEditing, navigate, toast, navigateWithLanguage, t]);
 
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, ReactNode } from "react";
+import React, { useState, useEffect, useCallback, useMemo, ReactNode } from "react";
 import { Language } from "./types/comprehensive";
 import { translationFallback } from "./utils/fallback";
 import { logger } from "@/utils/silentLogger";
@@ -57,7 +57,7 @@ export const I18nProviderWithRouter: React.FC<I18nProviderWithRouterProps> = ({
     const isRTL = language === 'ar';
 
     // Function to change language and save it (avec navigation sans rechargement)
-  const setLanguage = (lang: Language) => {
+  const setLanguage = useCallback((lang: Language) => {
     logger.debug('Setting language to:', lang);
     setLanguageState(lang);
     saveLanguagePreference(lang);
@@ -67,10 +67,10 @@ export const I18nProviderWithRouter: React.FC<I18nProviderWithRouterProps> = ({
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = lang;
     }
-  };
+  }, []);
 
     // Function to set language from URL (sans sauvegarder dans localStorage)
-  const setLanguageFromURL = (urlLanguage: Language) => {
+  const setLanguageFromURL = useCallback((urlLanguage: Language) => {
     logger.debug('Setting language from URL:', urlLanguage);
     setLanguageState(urlLanguage);
     if (typeof window !== 'undefined') {
@@ -79,7 +79,7 @@ export const I18nProviderWithRouter: React.FC<I18nProviderWithRouterProps> = ({
       document.documentElement.dir = urlLanguage === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.lang = urlLanguage;
     }
-  };
+  }, []);
 
     // Initialize language on component mount
   useEffect(() => {
@@ -94,7 +94,9 @@ export const I18nProviderWithRouter: React.FC<I18nProviderWithRouterProps> = ({
   }, [language]);
 
     // Intelligent translation function with fallback
-  const t = (key: string, defaultValue?: string): string => {
+  // Mémoïsée pour être référentiellement stable : évite les re-rendus en cascade
+  // des composants qui dépendent de `t` (useCallback/useEffect/exhaustive-deps).
+  const t = useCallback((key: string, defaultValue?: string): string => {
     try {
       const translation = translationFallback.getTranslation(key, language);
       return translation === key && defaultValue ? defaultValue : translation;
@@ -102,15 +104,15 @@ export const I18nProviderWithRouter: React.FC<I18nProviderWithRouterProps> = ({
       logger.error('Translation error', error);
       return key;
     }
-  };
+  }, [language]);
 
-  const contextValue: I18nContextWithRouterType = { 
-    language, 
-    setLanguage, 
-    t, 
+  const contextValue: I18nContextWithRouterType = useMemo(() => ({
+    language,
+    setLanguage,
+    t,
     isRTL,
     setLanguageFromURL
-  };
+  }), [language, setLanguage, t, setLanguageFromURL, isRTL]);
 
   return (
     <I18nContextWithRouter.Provider value={contextValue}>

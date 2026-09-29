@@ -86,7 +86,7 @@ const JobOfferMessages = () => {
     } finally {
       setLoading(false);
     }
-  }, [user, filter, toast]);
+  }, [user, filter, toast, t]);
 
   useEffect(() => {
     fetchOffers();

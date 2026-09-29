@@ -232,7 +232,7 @@ const BookingModal: React.FC<BookingModalProps> = ({
             <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
               <div className="flex items-center gap-4 text-sm">
                 <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {new Date(selectedDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span>
-                <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {formatTime(selectedTime!.start)} — {formatTime(selectedTime!.end)}</span>
+                <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {selectedTime && `${formatTime(selectedTime.start)} — ${formatTime(selectedTime.end)}`}</span>
               </div>
               <Button variant="link" size="sm" className="p-0 h-auto text-xs" onClick={() => setStep('date')}>Modifier</Button>
             </div>

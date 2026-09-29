@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSafeI18nWithRouter  } from "@/lib/i18n/i18nContextWithRouter";
 import { useAuth } from '@/contexts/useAuth';
 import { MessageCircle, Loader2, FileText, ShoppingBag, Briefcase } from 'lucide-react';
@@ -23,12 +23,12 @@ const Messages = () => {
   // Use `t` for translations
   const translate = t;
 
-  const tr = (key: string, fallback: string | Record<string, string>) => {
+  const tr = useCallback((key: string, fallback: string | Record<string, string>) => {
     const translated = t(key);
     if (translated && translated !== key) return translated;
     if (typeof fallback === 'string') return fallback;
     return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
-  };
+  }, [t, language]);
 
   const handleTabClick = (filter: 'all' | 'ad' | 'shop' | 'job_offer') => {
     setActiveFilter(filter);
@@ -142,7 +142,7 @@ const Messages = () => {
     };
 
     initConversation();
-  }, [user, searchParams, setSearchParams]);
+  }, [user, searchParams, setSearchParams, tr]);
 
   if (!user) {
     return (

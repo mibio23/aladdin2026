@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -218,6 +218,13 @@ const ShopDetails: React.FC = () => {
     }
   };
 
+  const tr = useCallback((key: string, fallback: string | Record<string, string>) => {
+    const translated = t(key);
+    if (translated && translated !== key) return translated;
+    if (typeof fallback === 'string') return fallback;
+    return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
+  }, [t, language]);
+
   // Effet pour charger les données de la boutique
   useEffect(() => {
     logger.debug("ShopDetails Page Loaded:", id);
@@ -307,7 +314,7 @@ const ShopDetails: React.FC = () => {
     if (id) {
       fetchShop();
     }
-  }, [id, toast]);
+  }, [id, toast, t, tr]);
 
   // Vérifier le statut de connexion du propriétaire
   useEffect(() => {
@@ -528,13 +535,6 @@ const ShopDetails: React.FC = () => {
         description: t('viewShop.linkCopiedText'),
       });
     }
-  };
-
-  const tr = (key: string, fallback: string | Record<string, string>) => {
-    const translated = t(key);
-    if (translated && translated !== key) return translated;
-    if (typeof fallback === 'string') return fallback;
-    return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
   };
 
   const localeByLanguage: Record<string, string> = {

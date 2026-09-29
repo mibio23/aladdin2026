@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useMemo, type MouseEvent } from 'react';
+import { useState, useEffect, useCallback, useMemo, type MouseEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useSafeI18nWithRouter } from '@/lib/i18n/i18nContextWithRouter';
 import { useLanguageNavigation } from '@/hooks/useLanguageNavigation';
@@ -210,12 +210,12 @@ const VehicleSearchResultsPage = () => {
   const { navigateWithLanguage, getLocalizedPath } = useLanguageNavigation();
   const { fetchFavorites, toggleFavorite, isFavorite } = useFavorites();
 
-  const tr = (key: string, fallback: string | Record<string, string>) => {
+  const tr = useCallback((key: string, fallback: string | Record<string, string>) => {
     const translated = t(key);
     if (translated && translated !== key) return translated;
     if (typeof fallback === 'string') return fallback;
     return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
-  };
+  }, [t, language]);
 
   // State
   const paramsKey = searchParams.toString();
@@ -395,7 +395,7 @@ const VehicleSearchResultsPage = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [tr]);
 
   // Derived data for options from dictionary
   const brands = useMemo(() => vehicleDictionary.filter(i => i.type === 'brand'), []);

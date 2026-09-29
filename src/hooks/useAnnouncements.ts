@@ -200,7 +200,7 @@ export const useAnnouncements = () => {
       name: t('common.uncategorized') || 'Non classé',
       slug: 'non-classe'
     }
-  }), []);
+  }), [t]);
 
   // Transform banner data to announcement format (Legacy support)
   const _transformBannerToAnnouncement = (banner: {
@@ -366,7 +366,7 @@ export const useAnnouncements = () => {
     } finally {
       setLoading(false);
     }
-  }, [transformAnnouncementData, language]);
+  }, [transformAnnouncementData, language, t]);
 
   // Fetch user's announcements (was banners)
   const fetchMyAnnouncements = useCallback(async () => {
@@ -403,7 +403,7 @@ export const useAnnouncements = () => {
     } finally {
       setLoading(false);
     }
-  }, [user, toast, transformAnnouncementData]);
+  }, [user, toast, transformAnnouncementData, t]);
 
   // Get single announcement by ID - uses secure RPC with fallback to direct query
   const getAnnouncementById = useCallback(async (id: string): Promise<Announcement | null> => {
@@ -569,7 +569,7 @@ export const useAnnouncements = () => {
     } finally {
       setUpdating(false);
     }
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   // Delete announcement
   const deleteAnnouncement = useCallback(async (id: string): Promise<boolean> => {
@@ -613,7 +613,7 @@ export const useAnnouncements = () => {
       });
       return false;
     }
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   // Mark as sold (deactivate)
   const markAsSold = useCallback(async (id: string): Promise<boolean> => {
@@ -643,7 +643,7 @@ export const useAnnouncements = () => {
       });
       return false;
     }
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   // Increment views using the database RPC function
   const incrementViews = useCallback(async (id: string) => {

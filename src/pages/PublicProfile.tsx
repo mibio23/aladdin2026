@@ -40,12 +40,12 @@ const PublicProfile = () => {
   const [profileData, setProfileData] = useState<PublicProfileData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const tr = (key: string, fallback: string | Record<string, string>) => {
+  const tr = useCallback((key: string, fallback: string | Record<string, string>) => {
     const translated = t(key);
     if (translated && translated !== key) return translated;
     if (typeof fallback === 'string') return fallback;
     return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
-  };
+  }, [t, language]);
 
   const fetchProfile = useCallback(async () => {
     if (!userId) return;
@@ -92,7 +92,7 @@ const PublicProfile = () => {
     } finally {
       setLoading(false);
     }
-  }, [userId, toast]);
+  }, [userId, toast, t, tr]);
 
   useEffect(() => {
     if (userId) {

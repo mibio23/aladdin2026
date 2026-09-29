@@ -143,7 +143,7 @@ export const useSavedSearches = () => {
       });
       return false;
     }
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   // Add to search history
   const addToHistory = useCallback(async (
@@ -196,7 +196,7 @@ export const useSavedSearches = () => {
       title: t('savedSearch.historyCleared'),
       description: t('savedSearch.historyClearedDesc'),
     });
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   // Initialize data on mount - load from localStorage/sessionStorage
   useEffect(() => {

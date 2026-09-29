@@ -278,7 +278,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
       clearInterval(interval);
       // Ne pas détruire le canal global
     };
-  }, [conversations]);
+  }, [conversations, user.id]);
 
   const filteredConversations = conversations.filter(conv => {
     if (activeFilter === 'all') return true;

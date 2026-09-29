@@ -45,12 +45,12 @@ export const OfflineMode: React.FC = () => {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [cachedData, setCachedData] = useState<CachedData | null>(null);
 
-  const tr = (key: string, fallback: string | Record<string, string>) => {
+  const tr = useCallback((key: string, fallback: string | Record<string, string>) => {
     const translated = t(key);
     if (translated && translated !== key) return translated;
     if (typeof fallback === 'string') return fallback;
     return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
-  };
+  }, [t, language]);
   const [storageUsage, setStorageUsage] = useState<{ used: number; total: number } | null>(null);
   const [syncProgress, setSyncProgress] = useState(0);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -204,7 +204,7 @@ export const OfflineMode: React.FC = () => {
       setSyncProgress(0);
       checkStorageUsage();
     }
-  }, [checkStorageUsage, isOnline, toast, user]);
+  }, [checkStorageUsage, isOnline, toast, tr, user]);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -263,7 +263,7 @@ export const OfflineMode: React.FC = () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [checkStorageUsage, loadCachedData, syncData, toast]);
+  }, [checkStorageUsage, loadCachedData, syncData, toast, tr]);
 
   const clearCache = () => {
     localStorage.removeItem('aladdin_offline_data');

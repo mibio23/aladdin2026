@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useCallback, useMemo, useState, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -273,7 +273,7 @@ const MetiersReparateurs: React.FC = () => {
     fetchFavorites();
   }, [fetchFavorites]);
 
-  const loadProFavorites = async () => {
+  const loadProFavorites = useCallback(async () => {
     if (!user) {
       setProFavoriteIds(new Set());
       return;
@@ -285,11 +285,11 @@ const MetiersReparateurs: React.FC = () => {
     if (!error && Array.isArray(data)) {
       setProFavoriteIds(new Set(data.map((r: any) => r.pro_id)));
     }
-  };
+  }, [user]);
 
   useEffect(() => {
     loadProFavorites();
-  }, [user]);
+  }, [loadProFavorites]);
 
   const isProFavorite = (id: string) => proFavoriteIds.has(id);
   const toggleProFavorite = async (id: string) => {

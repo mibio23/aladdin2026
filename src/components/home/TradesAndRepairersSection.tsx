@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/utils/silentLogger';
 import SmartAnnouncementsGrid from './SmartAnnouncementsGrid';
@@ -37,7 +37,7 @@ const TradesAndRepairersSection = ({ jobOffersCount }: TradesAndRepairersSection
     fetchFavorites();
   }, [fetchFavorites]);
 
-  const loadProFavorites = async () => {
+  const loadProFavorites = useCallback(async () => {
     if (!user) {
       setProFavoriteIds(new Set());
       return;
@@ -49,11 +49,11 @@ const TradesAndRepairersSection = ({ jobOffersCount }: TradesAndRepairersSection
     if (!error && Array.isArray(data)) {
       setProFavoriteIds(new Set(data.map((r: any) => r.pro_id)));
     }
-  };
+  }, [user]);
 
   useEffect(() => {
     loadProFavorites();
-  }, [user]);
+  }, [loadProFavorites]);
 
   const isProFavorite = (id: string) => proFavoriteIds.has(id);
   const toggleProFavorite = async (id: string) => {

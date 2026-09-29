@@ -60,7 +60,7 @@ const CategoryManagement = () => {
     typeof value === "string" &&
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
-  const buildTreeFromMenu = (
+  const buildTreeFromMenu = useCallback((
     items: MenuNode[],
     parentPath: string | undefined,
     isRoot: boolean,
@@ -91,7 +91,7 @@ const CategoryManagement = () => {
         announcementCount: isRoot ? (rootCounts.get(item.slug) || 0) : (subCounts.get(item.slug) || 0),
       };
     });
-  };
+  }, []);
 
   const loadCategories = useCallback(async () => {
       setIsLoading(true);
@@ -147,7 +147,7 @@ const CategoryManagement = () => {
       } finally {
         setIsLoading(false);
       }
-    }, [categoriesFromSupabase]);
+    }, [categoriesFromSupabase, buildTreeFromMenu]);
 
   useEffect(() => {
     void loadCategories();

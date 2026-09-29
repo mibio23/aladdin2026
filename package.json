@@ -1,32 +1,20 @@
 {
-  "name": "aladdin-supabase-migration",
+  "name": "aladdin-annonce-algerie-hub",
   "version": "1.0.0",
-  "description": "Migration automatisée des catégories vers Supabase pour Aladdin",
-  "main": "scripts/ops/supabase_migration.js",
+  "description": "Aladdin — plateforme d'annonces classées pour l'Algérie (React + Vite + Supabase)",
+  "private": true,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "migrate": "node scripts/ops/supabase_migration.js api",
-    "migrate:rpc": "node scripts/ops/supabase_migration.js rpc",
-    "verify": "node scripts/ops/verify_migration.js",
     "test": "vitest run --config vitest.config.ts",
     "test:watch": "vitest --config vitest.config.ts",
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
-    "test:supabase": "node scripts/ops/test-supabase-migration.js",
     "lint": "eslint src/ --ext .ts,.tsx --max-warnings 50",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "prepare": "husky",
     "generate:sitemap": "node scripts/ops/generate-sitemap.js",
-    "audit:form": "node scripts/ops/audit-form-supabase.js",
-    "audit:menu": "node scripts/ops/audit-menu-form-supabase.cjs",
-    "audit:subcategory-duplicates": "node scripts/ops/audit-subcategory-duplicates.cjs",
-    "generate:menu-sql": "node scripts/ops/generate-menu-sync-sql.cjs",
-    "generate:subcategory-migration": "node scripts/ops/generate-subcategory-migration.cjs",
-    "insert:categories": "node scripts/ops/insert-categories-direct.cjs",
-    "verify:complete": "node scripts/ops/verify-complete.js",
-    "build:dev": "vite build --mode development",
-    "to-webp": "node scripts/media_to_webp.cjs"
+    "build:dev": "vite build --mode development"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -98,10 +86,13 @@
     "zod": "^4.2.1"
   },
   "keywords": [
-    "supabase",
-    "migration",
     "aladdin",
-    "categories"
+    "annonces",
+    "algerie",
+    "marketplace",
+    "react",
+    "vite",
+    "supabase"
   ],
   "author": "Aladdin Team",
   "license": "MIT",

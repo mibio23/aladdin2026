@@ -471,7 +471,7 @@ const JobOfferDetailsPage = () => {
     };
 
     fetchOffer();
-  }, [id]);
+  }, [id, t]);
 
   if (loading) {
     return (

@@ -109,7 +109,7 @@ const ExtendedCategoryNav: React.FC<ExtendedCategoryNavProps> = ({
               
               {isExpanded && hasSubcategories && (
                 <ul className="ml-4 mt-1 space-y-1">
-                  {category.subcategories!.map(subcategory => {
+                  {(category.subcategories ?? []).map(subcategory => {
                     const isSubExpanded = expandedSubcategories.has(subcategory.id);
                     const isSubActive = isActive(subcategory.slug);
                     const hasSubSub = subcategory.subcategories && subcategory.subcategories.length > 0;
@@ -141,7 +141,7 @@ const ExtendedCategoryNav: React.FC<ExtendedCategoryNavProps> = ({
                         
                         {isSubExpanded && hasSubSub && maxDepth >= 3 && (
                           <ul className="ml-4 mt-1 space-y-1">
-                            {subcategory.subcategories!.map(subsubcategory => (
+                            {(subcategory.subcategories ?? []).map(subsubcategory => (
                               <li key={subsubcategory.id} className="subsubcategory-item">
                                 <LocalizedLink
                                   to={`/categories/${category.slug}/${subcategory.slug}/${subsubcategory.slug}`}

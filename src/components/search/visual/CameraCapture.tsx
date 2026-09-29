@@ -46,7 +46,7 @@ const CameraCapture: React.FC<CameraCaptureProps> = ({
         variant: "destructive",
       });
     }
-  }, [toast]);
+  }, [t, toast]);
 
   const stopCamera = useCallback(() => {
     if (cameraStream) {

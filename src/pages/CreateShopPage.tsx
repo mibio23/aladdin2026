@@ -77,12 +77,12 @@ const CreateShopPage: React.FC = () => {
   const { getLocalizedPath } = useLanguageNavigation();
   const { t, isRTL, language } = useSafeI18nWithRouter();
 
-  const tr = (key: string, fallback: string | Record<string, string>) => {
+  const tr = useCallback((key: string, fallback: string | Record<string, string>) => {
     const value = t(key);
     if (value && value !== key) return value;
     if (typeof fallback === 'string') return fallback;
     return fallback[language] || fallback.fr || Object.values(fallback)[0] || key;
-  };
+  }, [t, language]);
 
   const [isVideoEnabled, setIsVideoEnabled] = useState(true);
   const [hoveredShopStatus, setHoveredShopStatus] = useState<string | null>(null);

@@ -506,7 +506,7 @@ const AnnouncementDetailsPage: React.FC = () => {
     };
 
     fetchAnnouncement();
-  }, [id, t, toast, menuCategories]);
+  }, [id, t, toast, menuCategories, currentLanguage]);
 
   if (loading) {
     return (
